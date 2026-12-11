@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable — Noé Petit</title>
+  <meta name="description" content="Cette page n'existe pas.">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script src="/assets/js/nav.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-logo" href="/index.html">Noé Petit<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="/index.html">Accueil</a></li>
+          <li><a href="/projets.html">Projets</a></li>
+          <li><a href="/competences.html">Compétences</a></li>
+          <li><a href="/a-propos.html">À propos</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="container">
+      <section class="error-page" aria-labelledby="titre-404">
+        <p class="error-code" aria-hidden="true">404</p>
+        <h1 id="titre-404">Page introuvable</h1>
+        <p class="section-intro">
+          La page que vous cherchez n'existe pas ou a été déplacée.
+          Vérifiez l'adresse, ou repartez de l'un de ces liens.
+        </p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="/">Retour à l'accueil</a>
+          <a class="btn btn-secondary" href="/projets.html">Voir mes projets</a>
+          <a class="btn btn-secondary" href="/contact.html">Me contacter</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Noé Petit</p>
+      <ul class="footer-links">
+        <li><a href="mailto:noe.petit@lamache.org">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/no%C3%A9-petit-a681b3331" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/noepetit" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="/assets/docs/CV_Noe_Petit.pdf" download>CV (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

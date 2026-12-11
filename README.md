@@ -16,6 +16,7 @@ Site statique en HTML, CSS et JavaScript natifs, sans framework ni outil de buil
 | Compétences | `competences.html` |
 | À propos | `a-propos.html` |
 | Contact | `contact.html` |
+| Page d'erreur | `404.html` (servie par GitHub Pages pour toute adresse inconnue, liens absolus) |
 
 ## Organisation
 
