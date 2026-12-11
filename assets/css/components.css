@@ -180,3 +180,68 @@
 .list li + li {
   margin-top: var(--space-2);
 }
+
+/* ---------- Terminal (démo enregistrée) ---------- */
+.terminal {
+  overflow: hidden;
+  background: #0a0c10;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.terminal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.terminal-title {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.terminal-controls {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.terminal-btn {
+  padding: var(--space-1) var(--space-3);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.terminal-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.terminal-screen {
+  height: 460px;
+  margin: 0;
+  padding: var(--space-4);
+  overflow: auto;
+  color: #d4d8e0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  white-space: pre;
+}
+
+/* Couleurs ANSI utilisées par le programme */
+.ansi-31 { color: #f87171; }   /* rouge */
+.ansi-32 { color: #4ade80; }   /* vert */
+.ansi-33 { color: #facc15; }   /* jaune */
+.ansi-37 { color: #f3f4f6; }   /* blanc */

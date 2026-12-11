@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette en Python — Projets — Noé Petit</title>
+  <meta name="description" content="Roulette de casino jouable dans le terminal : paris sur les numéros, les couleurs, pair/impair, les douzaines et les moitiés, avec gestion du solde.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <script src="../assets/js/nav.js" defer></script>
+  <script src="../assets/js/terminal-player.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-logo" href="../index.html">Noé Petit<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../projets.html" aria-current="page">Projets</a></li>
+          <li><a href="../competences.html">Compétences</a></li>
+          <li><a href="../a-propos.html">À propos</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="../projets.html">Projets</a></li>
+          <li><span aria-current="page">Roulette en Python</span></li>
+        </ol>
+      </nav>
+
+      <header class="project-header">
+        <h1>Roulette européenne en Python</h1>
+        <p class="card-meta">Projet personnel · 2026</p>
+        <ul class="tags" aria-label="Technologies">
+          <li class="tag">Python</li>
+        </ul>
+      </header>
+
+      <div class="project-body">
+        <section aria-labelledby="titre-demo">
+          <h2 id="titre-demo">Démo</h2>
+          <p>
+            Enregistrement d'une vraie partie, jouée dans le terminal avec le programme du dépôt :
+            un solde de départ de 100 €, puis un pari sur un numéro, sur une couleur et sur « pair ».
+          </p>
+          <div class="terminal" data-demo="../assets/demos/roulette.json">
+            <div class="terminal-bar">
+              <span class="terminal-title">python3 Roulette.py</span>
+              <div class="terminal-controls">
+                <button class="terminal-btn" type="button" data-action="play" hidden>▶ Lancer la démo</button>
+                <button class="terminal-btn" type="button" data-action="speed" hidden>Vitesse ×1</button>
+              </div>
+            </div>
+            <pre class="terminal-screen" tabindex="0" aria-label="Sortie du terminal">     |----------------------------------------------------------------|
+     |    Ceci est une roulette européenne, Rien ne vas plus !        |
+     |----------------------------------------------------------------|
+
+----    solde minimum : 1€ || solde maximum 5000€    ----
+Entrez votre solde : 100
+Vous avez :  100 € !
+
+Êtes vous près ? (oui/non)oui
+   |   <span class="ansi-33">1ere 12</span>   |   <span class="ansi-33">2eme 12</span>   |   <span class="ansi-33">3eme 12</span>   | 
+---|-------------|-------------|-------------|
+   | <span class="ansi-31"> 3</span> <span class="ansi-37"> 6</span> <span class="ansi-31"> 9</span> <span class="ansi-31">12</span> | <span class="ansi-37">15</span> <span class="ansi-31">18</span> <span class="ansi-31">21</span> <span class="ansi-37">24</span> | <span class="ansi-31">27</span> <span class="ansi-31">30</span> <span class="ansi-37">33</span> <span class="ansi-31">36</span> | <span class="ansi-33">3èmeL</span> 
+<span class="ansi-32">0 </span> | <span class="ansi-37"> 2</span> <span class="ansi-31"> 5</span> <span class="ansi-37"> 8</span> <span class="ansi-37">11</span> | <span class="ansi-31">14</span> <span class="ansi-37">17</span> <span class="ansi-37">20</span> <span class="ansi-31">23</span> | <span class="ansi-37">26</span> <span class="ansi-37">29</span> <span class="ansi-31">32</span> <span class="ansi-37">35</span> | <span class="ansi-33">2èmeL</span> 
+   | <span class="ansi-31"> 1</span> <span class="ansi-37"> 4</span> <span class="ansi-31"> 7</span> <span class="ansi-37">10</span> | <span class="ansi-37">13</span> <span class="ansi-31">16</span> <span class="ansi-31">19</span> <span class="ansi-37">22</span> | <span class="ansi-31">25</span> <span class="ansi-37">28</span> <span class="ansi-37">31</span> <span class="ansi-31">34</span> | <span class="ansi-33">1èreL</span> 
+---|-------------|-------------|-------------| 
+   | <span class="ansi-33">1-18</span> | <span class="ansi-33">PAIR</span> | <span class="ansi-31">RED</span> | <span class="ansi-37">BLACK</span> |<span class="ansi-33">IMPAIR</span>| <span class="ansi-33">19-36</span>|
+Il vous reste  100  crédits !
+1- Numéro 
+2- Couleur 
+3- Pair / Impair 
+4- Douzaine 
+5- 1 à 18 ou 19 à 36 
+0- Pour arrêter le pari 
+Votre choix : 1
+Entrez un nombre sur lequel vous voulez parier : 17
+Entrez le montant que vous souhaitez parier : 10
+<span class="ansi-32">Pari ajouté !</span>
+Entrez un nombre sur lequel vous voulez parier : -1
+   |   <span class="ansi-33">1ere 12</span>   |   <span class="ansi-33">2eme 12</span>   |   <span class="ansi-33">3eme 12</span>   | 
+---|-------------|-------------|-------------|
+   | <span class="ansi-31"> 3</span> <span class="ansi-37"> 6</span> <span class="ansi-31"> 9</span> <span class="ansi-31">12</span> | <span class="ansi-37">15</span> <span class="ansi-31">18</span> <span class="ansi-31">21</span> <span class="ansi-37">24</span> | <span class="ansi-31">27</span> <span class="ansi-31">30</span> <span class="ansi-37">33</span> <span class="ansi-31">36</span> | <span class="ansi-33">3èmeL</span> 
+<span class="ansi-32">0 </span> | <span class="ansi-37"> 2</span> <span class="ansi-31"> 5</span> <span class="ansi-37"> 8</span> <span class="ansi-37">11</span> | <span class="ansi-31">14</span> <span class="ansi-37">17</span> <span class="ansi-37">20</span> <span class="ansi-31">23</span> | <span class="ansi-37">26</span> <span class="ansi-37">29</span> <span class="ansi-31">32</span> <span class="ansi-37">35</span> | <span class="ansi-33">2èmeL</span> 
+   | <span class="ansi-31"> 1</span> <span class="ansi-37"> 4</span> <span class="ansi-31"> 7</span> <span class="ansi-37">10</span> | <span class="ansi-37">13</span> <span class="ansi-31">16</span> <span class="ansi-31">19</span> <span class="ansi-37">22</span> | <span class="ansi-31">25</span> <span class="ansi-37">28</span> <span class="ansi-37">31</span> <span class="ansi-31">34</span> | <span class="ansi-33">1èreL</span> 
+---|-------------|-------------|-------------| 
+   | <span class="ansi-33">1-18</span> | <span class="ansi-33">PAIR</span> | <span class="ansi-31">RED</span> | <span class="ansi-37">BLACK</span> |<span class="ansi-33">IMPAIR</span>| <span class="ansi-33">19-36</span>|
+Il vous reste  90  crédits !
+1- Numéro 
+2- Couleur 
+3- Pair / Impair 
+4- Douzaine 
+5- 1 à 18 ou 19 à 36 
+0- Pour arrêter le pari 
+Votre choix : 2
+Entrez une couleur sur laquelle vous voulez parier : rouge
+Entrez le montant que vous souhaitez parier : 20
+<span class="ansi-32">Pari ajouté !</span>
+   |   <span class="ansi-33">1ere 12</span>   |   <span class="ansi-33">2eme 12</span>   |   <span class="ansi-33">3eme 12</span>   | 
+---|-------------|-------------|-------------|
+   | <span class="ansi-31"> 3</span> <span class="ansi-37"> 6</span> <span class="ansi-31"> 9</span> <span class="ansi-31">12</span> | <span class="ansi-37">15</span> <span class="ansi-31">18</span> <span class="ansi-31">21</span> <span class="ansi-37">24</span> | <span class="ansi-31">27</span> <span class="ansi-31">30</span> <span class="ansi-37">33</span> <span class="ansi-31">36</span> | <span class="ansi-33">3èmeL</span> 
+<span class="ansi-32">0 </span> | <span class="ansi-37"> 2</span> <span class="ansi-31"> 5</span> <span class="ansi-37"> 8</span> <span class="ansi-37">11</span> | <span class="ansi-31">14</span> <span class="ansi-37">17</span> <span class="ansi-37">20</span> <span class="ansi-31">23</span> | <span class="ansi-37">26</span> <span class="ansi-37">29</span> <span class="ansi-31">32</span> <span class="ansi-37">35</span> | <span class="ansi-33">2èmeL</span> 
+   | <span class="ansi-31"> 1</span> <span class="ansi-37"> 4</span> <span class="ansi-31"> 7</span> <span class="ansi-37">10</span> | <span class="ansi-37">13</span> <span class="ansi-31">16</span> <span class="ansi-31">19</span> <span class="ansi-37">22</span> | <span class="ansi-31">25</span> <span class="ansi-37">28</span> <span class="ansi-37">31</span> <span class="ansi-31">34</span> | <span class="ansi-33">1èreL</span> 
+---|-------------|-------------|-------------| 
+   | <span class="ansi-33">1-18</span> | <span class="ansi-33">PAIR</span> | <span class="ansi-31">RED</span> | <span class="ansi-37">BLACK</span> |<span class="ansi-33">IMPAIR</span>| <span class="ansi-33">19-36</span>|
+Il vous reste  70  crédits !
+1- Numéro 
+2- Couleur 
+3- Pair / Impair 
+4- Douzaine 
+5- 1 à 18 ou 19 à 36 
+0- Pour arrêter le pari 
+Votre choix : 3
+Le numero tiré va être "pair" ou "impair" pair
+Entrez le montant que vous souhaitez parier : 10
+<span class="ansi-32">Pari ajouté !</span>
+   |   <span class="ansi-33">1ere 12</span>   |   <span class="ansi-33">2eme 12</span>   |   <span class="ansi-33">3eme 12</span>   | 
+---|-------------|-------------|-------------|
+   | <span class="ansi-31"> 3</span> <span class="ansi-37"> 6</span> <span class="ansi-31"> 9</span> <span class="ansi-31">12</span> | <span class="ansi-37">15</span> <span class="ansi-31">18</span> <span class="ansi-31">21</span> <span class="ansi-37">24</span> | <span class="ansi-31">27</span> <span class="ansi-31">30</span> <span class="ansi-37">33</span> <span class="ansi-31">36</span> | <span class="ansi-33">3èmeL</span> 
+<span class="ansi-32">0 </span> | <span class="ansi-37"> 2</span> <span class="ansi-31"> 5</span> <span class="ansi-37"> 8</span> <span class="ansi-37">11</span> | <span class="ansi-31">14</span> <span class="ansi-37">17</span> <span class="ansi-37">20</span> <span class="ansi-31">23</span> | <span class="ansi-37">26</span> <span class="ansi-37">29</span> <span class="ansi-31">32</span> <span class="ansi-37">35</span> | <span class="ansi-33">2èmeL</span> 
+   | <span class="ansi-31"> 1</span> <span class="ansi-37"> 4</span> <span class="ansi-31"> 7</span> <span class="ansi-37">10</span> | <span class="ansi-37">13</span> <span class="ansi-31">16</span> <span class="ansi-31">19</span> <span class="ansi-37">22</span> | <span class="ansi-31">25</span> <span class="ansi-37">28</span> <span class="ansi-37">31</span> <span class="ansi-31">34</span> | <span class="ansi-33">1èreL</span> 
+---|-------------|-------------|-------------| 
+   | <span class="ansi-33">1-18</span> | <span class="ansi-33">PAIR</span> | <span class="ansi-31">RED</span> | <span class="ansi-37">BLACK</span> |<span class="ansi-33">IMPAIR</span>| <span class="ansi-33">19-36</span>|
+Il vous reste  60  crédits !
+1- Numéro 
+2- Couleur 
+3- Pair / Impair 
+4- Douzaine 
+5- 1 à 18 ou 19 à 36 
+0- Pour arrêter le pari 
+Votre choix : 0
+-------------------------    FIN DU PARI    --------------------------
+Vos paris :  Numéros | 17 | 10 | Couleur | rouge | 20 | P/I | pair | 10 | 
+Le nombre tiré est :  7
+<span class="ansi-31">Pari perdu,</span> votre pari portant sur le numéro " 17 " est perdant !
+
+<span class="ansi-32">Pari gagnant !</span> Vous avez choisi la couleur rouge .
+La couleur de 7 est " rouge "
+Vous avez donc :  100 €
+
+<span class="ansi-31">Pari perdu,</span> le nombre était : " 7 " ce qui ne correspond pas à votre pari !
+
+Êtes vous près ? (oui/non)non
+Dommage !
+</pre>
+          </div>
+        </section>
+
+        <section aria-labelledby="titre-contexte">
+          <h2 id="titre-contexte">Contexte et objectif</h2>
+          <p>
+            Projet personnel réalisé seul, pour progresser en Python et me sentir plus à l'aise en développement.
+            Les règles sont celles de la roulette européenne de casino.
+          </p>
+        </section>
+
+        <section aria-labelledby="titre-fonctions">
+          <h2 id="titre-fonctions">Fonctionnalités principales</h2>
+          <ul class="list">
+            <li>Tapis de roulette affiché en couleur dans le terminal</li>
+            <li>Paris sur un ou plusieurs numéros (gain × 35)</li>
+            <li>Paris sur la couleur, pair / impair et 1-18 / 19-36 (gain × 2)</li>
+            <li>Paris sur les douzaines (gain × 3)</li>
+            <li>Gestion du solde, entre 1 € et 5 000 € de crédits fictifs, et contrôle des saisies</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="titre-liens">
+          <h2 id="titre-liens">Liens</h2>
+          <div class="btn-group">
+            <a class="btn btn-primary" href="https://github.com/noepetit/Roulette_PY" target="_blank" rel="noopener">Code sur GitHub</a>
+            <a class="btn btn-secondary" href="../projets.html">← Retour aux projets</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Noé Petit</p>
+      <ul class="footer-links">
+        <li><a href="mailto:noe.petit@lamache.org">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/no%C3%A9-petit-a681b3331" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/noepetit" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="../assets/docs/CV_Noe_Petit.pdf" download>CV (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

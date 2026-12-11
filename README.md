@@ -12,6 +12,7 @@ Site statique en HTML, CSS et JavaScript natifs, sans framework ni outil de buil
 | Projets | `projets.html` |
 | Fiche « Escape game cybersécurité » | `projets/sae-but-2.html` |
 | Fiche « MagicSanta » | `projets/magicsanta.html` |
+| Démo « Roulette en Python » | `projets/roulette.html` |
 | Compétences | `competences.html` |
 | À propos | `a-propos.html` |
 | Contact | `contact.html` |
@@ -25,8 +26,11 @@ assets/
 │   ├── layout.css       en-tête, menu, pied de page, grilles, responsive
 │   ├── components.css   boutons, cartes, badges, fil d'Ariane, captures
 │   └── pages.css        ajustements propres à certaines pages
+├── demos/
+│   └── roulette.json    enregistrement d'une vraie partie (texte + horodatage)
 ├── js/
-│   └── nav.js           menu mobile (le site reste utilisable sans JavaScript)
+│   ├── nav.js           menu mobile (le site reste utilisable sans JavaScript)
+│   └── terminal-player.js  lecteur de la démo enregistrée
 ├── img/
 │   ├── icones/          logos des liens de contact
 │   └── projets/         captures d'écran des projets
