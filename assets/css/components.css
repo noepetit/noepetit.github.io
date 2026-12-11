@@ -1,0 +1,182 @@
+/* ==========================================================================
+   components.css — boutons, cartes, badges, fil d'Ariane, emplacements d'images
+   ========================================================================== */
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: var(--fs-base);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-bg);
+}
+
+.btn-secondary {
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ---------- Cartes ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.card:hover {
+  border-color: #353c4b;
+  background: var(--color-surface-hover);
+}
+
+.card-featured {
+  border-top: 3px solid var(--color-accent);
+}
+
+.card-title {
+  font-size: var(--fs-xl);
+}
+
+.card-meta {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.card-text {
+  color: var(--color-text-muted);
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Badges de technologies ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tag {
+  padding: 2px var(--space-3);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  font-family: var(--font-mono);
+}
+
+/* ---------- Bandeau d'information ---------- */
+.notice {
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-accent-soft);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* ---------- Fil d'Ariane ---------- */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.breadcrumb li + li::before {
+  content: "›";
+  margin-right: var(--space-2);
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--color-text);
+}
+
+/* ---------- Captures d'écran ---------- */
+.screenshot-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.screenshot img {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.screenshot figcaption {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Lien avec icône ---------- */
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.icon-link img {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* ---------- Liste à puces simple ---------- */
+.list {
+  padding-left: var(--space-6);
+  color: var(--color-text-muted);
+}
+
+.list li + li {
+  margin-top: var(--space-2);
+}

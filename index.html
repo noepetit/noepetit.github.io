@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noé Petit — Étudiant en BUT Informatique</title>
+  <meta name="description" content="Portfolio de Noé Petit, étudiant en 2e année de BUT Informatique à l'IUT d'Aix-en-Provence, à la recherche d'un stage.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/nav.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-logo" href="index.html">Noé Petit<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Accueil</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="container">
+      <section class="section hero" aria-labelledby="titre-accueil">
+        <p class="hero-kicker">Portfolio</p>
+        <h1 id="titre-accueil">Noé Petit</h1>
+        <p class="hero-text">
+          Étudiant en 2e année de BUT Informatique à l'IUT d'Aix-en-Provence (Aix-Marseille Université).
+          Autonome, rigoureux et motivé, je souhaite contribuer à des projets concrets en développement web et logiciel.
+        </p>
+        <p class="notice">
+          <strong>Je recherche un stage de 10 semaines</strong>, du 19 avril au 25 juin 2027.
+        </p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="projets.html">Voir mes projets</a>
+          <a class="btn btn-secondary" href="assets/docs/CV_Noe_Petit.pdf" download>Télécharger mon CV</a>
+          <a class="btn btn-secondary" href="contact.html">Me contacter</a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="titre-phares">
+        <div class="section-header">
+          <h2 id="titre-phares">Projets phares</h2>
+          <a href="projets.html">Tous les projets →</a>
+        </div>
+        <div class="grid grid-2">
+        <article class="card card-featured">
+          <h3 class="card-title">Escape game de sensibilisation à la cybersécurité</h3>
+          <p class="card-meta">SAÉ — BUT Informatique 2e année · 2026 · équipe de 5</p>
+          <p class="card-text">Application web en PHP qui sert de base à un escape game numérique : comptes utilisateurs, connexion sécurisée et déploiement continu.</p>
+          <p class="card-text"><strong>Objectif :</strong> Initier de façon ludique, principalement des lycéennes, à la cybersécurité et à la cryptographie.</p>
+          <ul class="tags" aria-label="Technologies">
+            <li class="tag">PHP (MVC)</li>
+            <li class="tag">JavaScript</li>
+            <li class="tag">CSS</li>
+            <li class="tag">SQL</li>
+            <li class="tag">Figma</li>
+            <li class="tag">GitHub Actions</li>
+            <li class="tag">Scrum</li>
+          </ul>
+          <div class="card-links">
+            <a href="projets/sae-but-2.html">Voir le détail →</a>
+            <a href="https://github.com/noepetit/SAE_BUT_2" target="_blank" rel="noopener">Code sur GitHub</a>
+          </div>
+        </article>
+        <article class="card card-featured">
+          <h3 class="card-title">MagicSanta — jeu de simulation en Java</h3>
+          <p class="card-meta">R3.04 Qualité de développement — BUT 2 · 2026 · équipe de 5</p>
+          <p class="card-text">Simulation du village du Père Noël, en version console et graphique, développée avec un fort accent sur la qualité du code.</p>
+          <p class="card-text"><strong>Objectif :</strong> Concevoir un code propre, testé et documenté, en appliquant des patrons de conception.</p>
+          <ul class="tags" aria-label="Technologies">
+            <li class="tag">Java</li>
+            <li class="tag">Swing</li>
+            <li class="tag">Maven</li>
+            <li class="tag">JUnit 5</li>
+            <li class="tag">JaCoCo</li>
+            <li class="tag">GitHub Actions</li>
+            <li class="tag">Javadoc</li>
+          </ul>
+          <div class="card-links">
+            <a href="projets/magicsanta.html">Voir le détail →</a>
+            <a href="https://github.com/noepetit/R3.04_MagicSanta" target="_blank" rel="noopener">Code sur GitHub</a>
+          </div>
+        </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Noé Petit</p>
+      <ul class="footer-links">
+        <li><a href="mailto:noe.petit@lamache.org">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/no%C3%A9-petit-a681b3331" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/noepetit" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="assets/docs/CV_Noe_Petit.pdf" download>CV (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,203 @@
+/* ==========================================================================
+   layout.css — conteneur, en-tête, menu, pied de page, grilles
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+main {
+  flex: 1;
+  padding-block: var(--space-12) var(--space-16);
+}
+
+.section + .section {
+  margin-top: var(--space-16);
+}
+
+.section-title {
+  margin-bottom: var(--space-6);
+}
+
+.section-intro {
+  max-width: 65ch;
+  margin-bottom: var(--space-8);
+  color: var(--color-text-muted);
+}
+
+/* ---------- En-tête ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(15, 17, 21, 0.92);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(8px);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}
+
+.site-logo {
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+}
+
+.site-logo:hover {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-logo span {
+  color: var(--color-accent);
+}
+
+.nav-list {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.nav-list a {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  border-radius: 6px;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.nav-list a:hover {
+  color: var(--color-text);
+  background: var(--color-surface);
+  text-decoration: none;
+}
+
+.nav-list a[aria-current="page"] {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+/* Bouton du menu mobile : caché par défaut, affiché seulement si JS est actif */
+.nav-toggle {
+  display: none;
+  padding: var(--space-2);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+}
+
+.nav-toggle-bar + .nav-toggle-bar {
+  margin-top: 4px;
+}
+
+/* ---------- Pied de page ---------- */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-8);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.footer-links a {
+  color: var(--color-text-muted);
+}
+
+.footer-links a:hover {
+  color: var(--color-text);
+}
+
+/* ---------- Grilles ---------- */
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.grid-2,
+.grid-3 {
+  grid-template-columns: 1fr;
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 768px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 767px) {
+  main {
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  .site-header .container {
+    flex-wrap: wrap;
+  }
+
+  /* Sans JavaScript : le menu passe simplement à la ligne */
+  html:not(.js) .nav-list {
+    flex-wrap: wrap;
+    padding-bottom: var(--space-3);
+  }
+
+  /* Avec JavaScript : menu « burger » */
+  .js .nav-toggle {
+    display: block;
+  }
+
+  .js .site-nav {
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    display: none;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .js .site-nav.is-open {
+    display: block;
+  }
+
+  .js .nav-list {
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-2) var(--space-6) var(--space-4);
+  }
+
+  .js .nav-list a {
+    padding: var(--space-3);
+  }
+}
